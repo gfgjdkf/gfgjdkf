@@ -3,7 +3,7 @@
 HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 HTML 文件，在本机直接打包成一个可安装的 APK。整个打包链路（二进制清单编码、ZIP 组装、v1/v2 签名）全部是纯 Java，运行在手机里，不依赖 aapt2 / d8 / 服务器 / 网络。
 
 - APK 下载：[gfgjdkf/HTML-TO-APK Releases](https://github.com/gfgjdkf/HTML-TO-APK/releases/latest)
-- 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 中的 `HTML2APK-Android-v1.3.1-source.zip`
+- 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 中的 `HTML2APK-Android-v1.3.1-source.zip`（对应应用 v1.3，打包标记为 v1.3.1）
 - 许可证：MIT
 
 ## 下载与安装
@@ -158,12 +158,17 @@ dependencies { implementation files('libs/apksigner.jar') }
 3. **网页通过 `file://` 加载**：请求远程接口会遇到跨域限制，纯本地页面不受影响。
 4. **本应用自身的包名含大写 `A`**：Android 允许，但应用商店普遍要求全小写。
 
-## 版本
+## 版本历史
 
-- v1.3.1：源码包与文档整理；应用 `versionName` 1.3 / `versionCode` 4
-- v1.3：改为运行时按包名生成签名密钥，移除工程内置私钥；构建脚本支持通过环境变量指定签名密钥，未指定时自动生成
-- v1.2：早期版本
-- 中英双语（跟随系统语言，也可在标题栏手动切换）
+| 版本 | 说明 |
+|---|---|
+| v1.0 | 第一版；`versionName` 1.0 / `versionCode` 1；包名 `com.doubao.html2apk`；使用固定密钥方案 |
+| v1.1 | 英文版中间构建；`versionName` 1.1 / `versionCode` 2；包名 `com.doubao.html2apk`；仍使用固定密钥方案 |
+| v1.2 | 源码阶段；`versionName` 1.2 / `versionCode` 3；固定密钥方案，对应 `HTML2APK-Android-v1.2-source.zip`，无独立 APK 资产 |
+| v1.3 | 第二版；`versionName` 1.3 / `versionCode` 4；包名 `com.htmitoapk.A`，改为运行时按包名生成签名密钥 |
+| v1.3.1 | 与 v1.3 为同一 APK 构建（SHA256 相同），仅做规范命名、源码打包与文档整理；源码包内应用清单仍为 `versionName` 1.3 / `versionCode` 4 |
+
+> `HTML2APK-v1.3.1.apk`（HTML-TO-APK 仓库）与本仓库的 `HTML2APK-v1.3.apk` 字节相同，SHA256 均为 `dc84ba2b5c8a7f118d44cb1a87847e18c7f32057c8d581ed6530531a099cbd26`。
 
 ## 许可
 
