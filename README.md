@@ -2,7 +2,7 @@
 
 HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 HTML 文件，在本机直接打包成一个可安装的 APK。整个打包链路（二进制清单编码、ZIP 组装、v1/v2 签名）全部是纯 Java，运行在手机里，不依赖 aapt2 / d8 / 服务器 / 网络。
 
-- 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 保留历史版本资产与 v1.2 源码包 `HTML2APK-Android-v1.2-source.zip`；v1.3.1 源码包已不在本仓库提供
+- 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 保留历史版本资产（v1.0、v1.1 安装包）与 v1.2 源码包 `HTML2APK-Android-v1.2-source.zip`。
 - 许可证：MIT
 
 ## 使用步骤
@@ -15,7 +15,7 @@ HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 
 
 ## 目录结构
 
-以下为历史源码包（v1.3.1）的工程结构；该源码包已不在本仓库提供，本仓库保留 v1.2 源码包（`HTML2APK-Android-v1.2-source.zip`）。
+源码包解压后的工程结构：
 
 ```
 HTML2APK-Android/
@@ -31,11 +31,9 @@ HTML2APK-Android/
 │   ├── ConverterActivity.java        主界面：选文件 / 填名称 / 生成 / 安装（中英双语）
 │   ├── ApkFileProvider.java          极简 ContentProvider，把 APK 交给系统安装器
 │   ├── core/MiniApkBuilder.java      ★ 核心引擎：AXML 编码 + ZIP 组装 + apksig 签名
-│   ├── core/OnDeviceKeys.java        按包名在运行时生成并缓存密钥 / 自签名证书
 │   └── shell/ShellActivity.java      生成出来的 APP 的 WebView 外壳
 ├── libs/apksigner.jar                apksig 签名库（纯 Java，随 App 一起打进 dex）
-├── tools/build.sh                    无 Gradle 的构建脚本
-└── LICENSE
+└── tools/build.sh                    无 Gradle 的构建脚本
 ```
 
 ## 核心原理
