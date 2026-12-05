@@ -5,6 +5,16 @@ HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 
 - 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 保留历史版本资产（v1.0、v1.1 安装包）与 v1.2 源码包 `HTML2APK-Android-v1.2-source.zip`。
 - 许可证：MIT
 
+## 资产与版本对应
+
+本仓库 git 历史仅包含文档提交（README、LICENSE），未包含源代码；三个资产均随 tag `html-to-apk-v1.0` 的 Release 发布，无对应代码提交。以下版本信息为对资产的实际读取结果。
+
+| 资产 | 实测 versionName / versionCode | 对应 tag / 提交 | 说明 |
+|---|---|---|---|
+| `HTML2APK-v1.0.apk` | 1.0 / 1 | tag `html-to-apk-v1.0`（指向文档提交 438da76） | 应用 v1.0；无对应代码提交，以 Release 资产发布 |
+| `HTML2APK-v1.1-en.apk` | 1.1 / 2 | tag `html-to-apk-v1.0`（指向文档提交 438da76） | 应用 v1.1 英文版；无对应代码提交 |
+| `HTML2APK-Android-v1.2-source.zip` | 1.2 / 3 | tag `html-to-apk-v1.0`（指向文档提交 438da76） | v1.2 源码归档（无独立 v1.2 APK 资产）；无对应代码提交 |
+
 ## 使用步骤
 
 1. 打开 HTML2APK，选择一个本地 HTML 文件。
