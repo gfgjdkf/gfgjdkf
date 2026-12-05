@@ -1,16 +1,9 @@
-# HTML2APK · 手机端 HTML → APK 转换器（完整安卓工程）
+# HTML2APK · 手机端 HTML → APK 转换器
 
 HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 HTML 文件，在本机直接打包成一个可安装的 APK。整个打包链路（二进制清单编码、ZIP 组装、v1/v2 签名）全部是纯 Java，运行在手机里，不依赖 aapt2 / d8 / 服务器 / 网络。
 
-- APK 下载：[gfgjdkf/HTML-TO-APK Releases](https://github.com/gfgjdkf/HTML-TO-APK/releases/latest)
 - 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 中的 `HTML2APK-Android-v1.3.1-source.zip`（对应应用 v1.3，打包标记为 v1.3.1）
 - 许可证：MIT
-
-## 下载与安装
-
-- 普通用户请前往 [HTML-TO-APK Releases](https://github.com/gfgjdkf/HTML-TO-APK/releases/latest) 下载最新 APK。
-- 系统要求：Android 8.0（API 26）及以上。
-- 安装时按系统提示允许「安装未知来源应用」。
 
 ## 使用步骤
 
@@ -21,6 +14,8 @@ HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 
 5. 生成的应用已将 HTML 内置在 APK 中，可离线打开；页面通过 `file://` 加载，请求远程接口会受到跨域限制。
 
 ## 目录结构
+
+源码以本仓库 Release 中的源码包（`HTML2APK-Android-v1.3.1-source.zip`）形式提供，解压后的目录结构如下：
 
 ```
 HTML2APK-Android/
@@ -168,11 +163,7 @@ dependencies { implementation files('libs/apksigner.jar') }
 | v1.3 | 第二版；`versionName` 1.3 / `versionCode` 4；包名 `com.htmitoapk.A`，改为运行时按包名生成签名密钥 |
 | v1.3.1 | 与 v1.3 为同一 APK 构建（SHA256 相同），仅做规范命名、源码打包与文档整理；源码包内应用清单仍为 `versionName` 1.3 / `versionCode` 4 |
 
-> `HTML2APK-v1.3.1.apk`（HTML-TO-APK 仓库）与本仓库的 `HTML2APK-v1.3.apk` 字节相同，SHA256 均为 `dc84ba2b5c8a7f118d44cb1a87847e18c7f32057c8d581ed6530531a099cbd26`。
-
 ## 许可
 
 本项目使用 MIT License，见 [LICENSE](LICENSE)。
 `libs/apksigner.jar` 来自 Android Open Source Project，使用 Apache License 2.0。
-
-> 主发布仓库：[gfgjdkf/HTML-TO-APK](https://github.com/gfgjdkf/HTML-TO-APK)（APK 下载入口）
