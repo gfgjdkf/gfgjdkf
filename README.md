@@ -2,7 +2,7 @@
 
 HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 HTML 文件，在本机直接打包成一个可安装的 APK。整个打包链路（二进制清单编码、ZIP 组装、v1/v2 签名）全部是纯 Java，运行在手机里，不依赖 aapt2 / d8 / 服务器 / 网络。
 
-- 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 中的 `HTML2APK-Android-v1.3.1-source.zip`（对应应用 v1.3，打包标记为 v1.3.1）
+- 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 保留历史版本资产与 v1.2 源码包 `HTML2APK-Android-v1.2-source.zip`；v1.3.1 源码包已不在本仓库提供
 - 许可证：MIT
 
 ## 使用步骤
@@ -15,7 +15,7 @@ HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 
 
 ## 目录结构
 
-源码以本仓库 Release 中的源码包（`HTML2APK-Android-v1.3.1-source.zip`）形式提供，解压后的目录结构如下：
+以下为历史源码包（v1.3.1）的工程结构；该源码包已不在本仓库提供，本仓库保留 v1.2 源码包（`HTML2APK-Android-v1.2-source.zip`）。
 
 ```
 HTML2APK-Android/
