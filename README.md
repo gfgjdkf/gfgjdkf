@@ -1,6 +1,6 @@
 # HTML2APK · 手机端 HTML → APK 转换器（完整安卓工程）
 
-HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 HTML 文件，在本机直接打包成一个可安装的 APK。整个打包链路（二进制清单编码、ZIP 组装、v1/v2/v3 签名）全部是纯 Java，运行在手机里，不依赖 aapt2 / d8 / 服务器 / 网络。
+HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 HTML 文件，在本机直接打包成一个可安装的 APK。整个打包链路（二进制清单编码、ZIP 组装、v1/v2 签名）全部是纯 Java，运行在手机里，不依赖 aapt2 / d8 / 服务器 / 网络。
 
 - APK 下载：[gfgjdkf/HTML-TO-APK Releases](https://github.com/gfgjdkf/HTML-TO-APK/releases/latest)
 - 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 中的 `HTML2APK-Android-v1.3.1-source.zip`
