@@ -32,7 +32,8 @@ javac -source 8 -target 8 -nowarn -encoding UTF-8 \
   -d build/classes \
   src/com/doubao/html2apk/ConverterActivity.java \
   src/com/doubao/html2apk/ApkFileProvider.java \
-  src/com/doubao/html2apk/core/MiniApkBuilder.java
+  src/com/doubao/html2apk/core/MiniApkBuilder.java \
+  src/com/doubao/html2apk/core/OnDeviceKeys.java
 
 echo "[2/6] d8 生成 dex（内嵌 apksig 签名库）"
 "$D8" --release --min-api 26 --lib "$ANDROID_JAR" --output build/dex \
