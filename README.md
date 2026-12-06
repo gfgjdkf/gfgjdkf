@@ -18,6 +18,8 @@ v1.2 源码已入库（`app/`、`src/`、`libs/`、`tools/`）；v1.0、v1.1 仅
 | [`HTML2APK-v1.1-en.apk`](https://github.com/gfgjdkf/gfgjdkf/releases/download/v1.2/HTML2APK-v1.1-en.apk) | 1.1 / 2 | tag `v1.2` | 应用 v1.1 英文版；历史 APK，源码未归档 |
 | [`HTML2APK-Android-v1.2-source.zip`](https://github.com/gfgjdkf/gfgjdkf/releases/download/v1.2/HTML2APK-Android-v1.2-source.zip) | 1.2 / 3 | tag `v1.2`（源码提交 4c731b2） | v1.2 源码归档；内容已入库 |
 
+> ⚠️ 警告：v1.0 / v1.1 使用内置固定签名密钥，私钥已公开，生成的 APK 极易被伪造更新包，请勿用于任何正式发布环境。
+
 ## 使用步骤
 
 1. 打开 HTML2APK，选择一个本地 HTML 文件。

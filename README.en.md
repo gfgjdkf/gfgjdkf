@@ -28,6 +28,8 @@ This repository contains the v1.2 Android source tree under `app/`, `src/`, `lib
 - v1.1 English APK: https://github.com/gfgjdkf/gfgjdkf/releases/download/v1.2/HTML2APK-v1.1-en.apk
 - v1.2 source archive: https://github.com/gfgjdkf/gfgjdkf/releases/download/v1.2/HTML2APK-Android-v1.2-source.zip
 
+> ⚠️ Warning: v1.0 / v1.1 use a fixed embedded signing key whose private key is public. APKs signed with it can easily be forged as updates. Do not use them in any production release.
+
 ## Build
 
 Before building, prepare the following files locally (all are ignored by Git):
