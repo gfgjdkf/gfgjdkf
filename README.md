@@ -1,19 +1,22 @@
 # HTML2APK · 手机端 HTML → APK 转换器
 
+[English](README.en.md) | 简体中文
+
 HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 HTML 文件，在本机直接打包成一个可安装的 APK。整个打包链路（二进制清单编码、ZIP 组装、v1/v2 签名）全部是纯 Java，运行在手机里，不依赖 aapt2 / d8 / 服务器 / 网络。
 
-- 源码包：本仓库 [Releases](https://github.com/gfgjdkf/gfgjdkf/releases/latest) 保留历史版本资产（v1.0、v1.1 安装包）与 v1.2 源码包 `HTML2APK-Android-v1.2-source.zip`。
+- 源码：本仓库根目录（`app/`、`src/`、`libs/`、`tools/`）。
+- 历史资产：见 [Releases · v1.2](https://github.com/gfgjdkf/gfgjdkf/releases/tag/v1.2)（v1.0 / v1.1 安装包、v1.2 源码包）。
 - 许可证：MIT
 
 ## 资产与版本对应
 
-本仓库 git 历史仅包含文档提交（README、LICENSE），未包含源代码；三个资产均随 tag `html-to-apk-v1.0` 的 Release 发布，无对应代码提交。以下版本信息为对资产的实际读取结果。
+v1.2 源码已入库（`app/`、`src/`、`libs/`、`tools/`）；v1.0、v1.1 仅保留 APK 资产，没有对应源码归档。三个资产随 tag `v1.2` 的 Release 发布。以下版本信息为对资产的实际读取结果。
 
 | 资产 | 实测 versionName / versionCode | 对应 tag / 提交 | 说明 |
 |---|---|---|---|
-| `HTML2APK-v1.0.apk` | 1.0 / 1 | tag `html-to-apk-v1.0`（指向文档提交 438da76） | 应用 v1.0；无对应代码提交，以 Release 资产发布 |
-| `HTML2APK-v1.1-en.apk` | 1.1 / 2 | tag `html-to-apk-v1.0`（指向文档提交 438da76） | 应用 v1.1 英文版；无对应代码提交 |
-| `HTML2APK-Android-v1.2-source.zip` | 1.2 / 3 | tag `html-to-apk-v1.0`（指向文档提交 438da76） | v1.2 源码归档（无独立 v1.2 APK 资产）；无对应代码提交 |
+| [`HTML2APK-v1.0.apk`](https://github.com/gfgjdkf/gfgjdkf/releases/download/v1.2/HTML2APK-v1.0.apk) | 1.0 / 1 | tag `v1.2` | 应用 v1.0；历史 APK，源码未归档 |
+| [`HTML2APK-v1.1-en.apk`](https://github.com/gfgjdkf/gfgjdkf/releases/download/v1.2/HTML2APK-v1.1-en.apk) | 1.1 / 2 | tag `v1.2` | 应用 v1.1 英文版；历史 APK，源码未归档 |
+| [`HTML2APK-Android-v1.2-source.zip`](https://github.com/gfgjdkf/gfgjdkf/releases/download/v1.2/HTML2APK-Android-v1.2-source.zip) | 1.2 / 3 | tag `v1.2`（源码提交 4c731b2） | v1.2 源码归档；内容已入库 |
 
 ## 使用步骤
 
@@ -25,26 +28,27 @@ HTML2APK 是一个**不需要电脑**的安卓应用：在手机上选择一个 
 
 ## 目录结构
 
-源码包解压后的工程结构：
+仓库根目录结构：
 
 ```
-HTML2APK-Android/
+.
 ├── app/
 │   ├── AndroidManifest.xml           应用清单（包名 com.htmitoapk.A）
-│   ├── res/
-│   │   ├── values/strings.xml        中文应用名
-│   │   ├── values-en/strings.xml     英文应用名
-│   │   └── mipmap-xxhdpi/ic_launcher.png
-│   └── assets/
-│       └── shell.dex                 网页外壳的 dex（2.3KB，所有生成的应用共用）
+│   ├── res/                          应用名称与图标资源
+│   └── assets/shell.dex              网页外壳 dex（所有生成的应用共用）
 ├── src/com/doubao/html2apk/
 │   ├── ConverterActivity.java        主界面：选文件 / 填名称 / 生成 / 安装（中英双语）
-│   ├── ApkFileProvider.java          极简 ContentProvider，把 APK 交给系统安装器
-│   ├── core/MiniApkBuilder.java      ★ 核心引擎：AXML 编码 + ZIP 组装 + apksig 签名
-│   └── shell/ShellActivity.java      生成出来的 APP 的 WebView 外壳
-├── libs/apksigner.jar                apksig 签名库（纯 Java，随 App 一起打进 dex）
-└── tools/build.sh                    无 Gradle 的构建脚本
+│   ├── ApkFileProvider.java          把 APK 交给系统安装器
+│   ├── core/MiniApkBuilder.java      AXML 编码 + ZIP 组装 + apksig 签名
+│   └── shell/ShellActivity.java      生成应用的 WebView 外壳
+├── libs/apksigner.jar                apksig 签名库（Apache License 2.0）
+├── tools/build.sh                    无 Gradle 构建脚本（构建入口）
+├── README.md / README.en.md
+├── LICENSE
+└── .gitignore
 ```
+
+构建入口为 `tools/build.sh`，详见「构建」；v1.2 生成应用所需的固定签名材料 `app/assets/key.pk8` 与 `cert.der` 不入库（见「签名与密钥」）。
 
 ## 核心原理
 
@@ -82,16 +86,14 @@ attr/hardwareAccelerated=0x010102d3   attr/usesCleartextTraffic=0x010104ec
 style/Theme.NoTitleBar=0x01030006
 ```
 
-## 签名机制
+## 签名与密钥
 
-工程**不包含任何私钥**，也不需要在仓库里放密钥：
+仓库不包含私钥或 keystore；`keys/`、`*.p12`、`*.pk8`、`*.der` 等已被 `.gitignore` 排除。
 
-- `OnDeviceKeys.getOrCreate()` 在第一次为某个包名生成 APK 时，用 `KeyPairGenerator` 在本机生成 RSA 2048 密钥对；
-- 用纯 Java 的 DER 编码器组装一张自签名 X.509 证书（`CN=HTML2APK OnDevice`）；
-- 私钥（PKCS#8）和证书（DER）保存在应用私有目录 `files/signing/<包名>.pk8` 和 `.crt`；
-- 同一包名复用同一套密钥，因此可以覆盖升级；换包名会生成新的身份；
-- 卸载应用或清除数据会丢失这些密钥，旧版生成的应用将无法再被覆盖升级，只能卸载重装；
-- 构建本工具自身 APK 的签名密钥由构建者本地生成（`tools/build.sh` 首次运行会自动生成到 `keys/`，该目录已被 `.gitignore` 排除）。
+- 本工具自身签名：`tools/build.sh` 使用 `keys/app.p12`（PKCS12，别名 appkey）给本应用 APK 签名；脚本内置演示用默认口令（仅适合本地演示），正式发布前应改用自有密钥并调整脚本。该密钥不会打进 APK。
+- 生成应用的签名（v1.2 固定密钥方案）：`ConverterActivity` 从 `app/assets/key.pk8` 与 `cert.der` 读取固定的 RSA 私钥和自签名证书（`CN=HTML2APK OnDevice`），所有生成 APK 使用同一签名。仓库与源码包不包含这两份文件，构建前需自行生成并放入 `app/assets/`（已被 `.gitignore` 排除），否则生成功能会因读取不到资产而失败。
+- 升级一致性：同一包名只要沿用同一套内嵌密钥即可覆盖升级；更换 `key.pk8` / `cert.der` 后，旧应用无法覆盖升级，需先卸载。
+- 风险：固定私钥随 APK 分发给所有使用者，任何拿到 APK 的人都能提取并用于签名伪造或覆盖升级；不同用户生成的应用签名相同。该方案仅适合演示，正式发布必须替换为自己的密钥并妥善保管。
 
 ## 构建
 
@@ -105,15 +107,11 @@ bash tools/build.sh
 # 产物：build/HTML2APK.apk
 ```
 
-首次运行会自动在 `keys/` 下生成构建用的签名密钥（`app.p12` 和 `.pass`），这两个文件已在 `.gitignore` 中，不会被提交。
-如需使用自己的密钥：
+构建前需在本地准备（均已被 `.gitignore` 排除）：
+- `keys/app.p12`：本应用自身的 PKCS12 签名密钥；
+- `app/assets/key.pk8` + `app/assets/cert.der`：给生成应用使用的固定 RSA 私钥（PKCS8 DER）与自签名证书（DER）。
 
-```bash
-export KS_PATH=/path/to/my.p12
-export KS_ALIAS=mykey
-export KS_PASS=你的密码
-bash tools/build.sh
-```
+可用 keytool / openssl 自行生成；`tools/build.sh` 内置演示用默认口令，使用自建密钥时需同步调整脚本中的签名参数。仓库不包含这些文件。
 
 ### 方式二：Android Studio
 本工程是"平铺式"结构（`src/` + `app/`），没有 Gradle 配置。
@@ -140,9 +138,9 @@ dependencies { implementation files('libs/apksigner.jar') }
 
 （两处都改，否则安装时会出现 provider 冲突）。
 
-### 重置某个包名的签名身份
-删除应用私有目录下的 `files/signing/<包名>.pk8` 和 `.crt`，或直接清除应用数据。
-之后该包名会生成一套新密钥，旧版本需要先卸载才能安装。
+### 替换生成应用的内嵌签名密钥
+替换 `app/assets/key.pk8` 与 `app/assets/cert.der`（本地生成，勿提交）。
+更换密钥后，新生成的 APK 与旧版签名不同，旧版需要先卸载再安装。
 
 ### 改生成应用的默认值
 `MiniApkBuilder.buildManifest()` 的调用处（`convert()` 里）可改：
@@ -157,7 +155,7 @@ dependencies { implementation files('libs/apksigner.jar') }
 ## 已知限制
 
 1. **生成的应用无自定义图标**（原因见上）。
-2. **升级依赖本机密钥**：同一包名在同一台设备上重新生成可以覆盖升级；换设备或清除数据后，签名不同，需要先卸载旧版。
+2. **固定密钥仅适合演示**：所有生成的应用共用 `app/assets/key.pk8` 中的同一签名身份；更换密钥后旧版无法覆盖升级，正式发布应使用自建密钥并妥善保管。
 3. **网页通过 `file://` 加载**：请求远程接口会遇到跨域限制，纯本地页面不受影响。
 4. **本应用自身的包名含大写 `A`**：Android 允许，但应用商店普遍要求全小写。
 
