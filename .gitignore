@@ -1,0 +1,25 @@
+# 构建产物
+build/
+*.apk
+*.aab
+
+# 签名密钥（绝不提交）
+keys/
+*.p12
+*.jks
+*.keystore
+*.pk8
+*.crt
+*.pem
+
+# IDE
+.idea/
+*.iml
+.gradle/
+local.properties
+
+# 系统
+.DS_Store
+
+# 签名证书/私钥派生文件
+*.der
