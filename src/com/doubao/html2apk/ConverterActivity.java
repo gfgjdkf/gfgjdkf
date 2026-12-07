@@ -22,15 +22,21 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.doubao.html2apk.core.MiniApkBuilder;
-import com.doubao.html2apk.core.OnDeviceKeys;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.security.KeyFactory;
+import java.security.PrivateKey;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
+import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -328,13 +334,20 @@ public class ConverterActivity extends Activity {
 
     private File doConvert(byte[] html, String appName, String pkg) throws Exception {
         byte[] dex = readAsset("shell.dex");
-        OnDeviceKeys.Identity identity =
-                OnDeviceKeys.getOrCreate(new File(getFilesDir(), "signing"), pkg);
+        byte[] keyDer = readAsset("key.pk8");
+        byte[] certDer = readAsset("cert.der");
+
+        PrivateKey key = KeyFactory.getInstance("RSA")
+                .generatePrivate(new PKCS8EncodedKeySpec(keyDer));
+        CertificateFactory cf = CertificateFactory.getInstance("X.509");
+        InputStream in = new ByteArrayInputStream(certDer);
+        X509Certificate cert = (X509Certificate) cf.generateCertificate(in);
+        in.close();
+        List<X509Certificate> chain = Collections.singletonList(cert);
 
         File dir = new File(getCacheDir(), "build");
         if (!dir.exists()) dir.mkdirs();
-        File signed = MiniApkBuilder.convert(dir, html, appName, pkg, dex, identity.key,
-                Collections.singletonList(identity.cert));
+        File signed = MiniApkBuilder.convert(dir, html, appName, pkg, dex, key, chain);
 
         File outputDir = getExternalFilesDir("apk");
         if (outputDir == null) outputDir = dir;

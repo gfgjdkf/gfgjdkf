@@ -42,7 +42,6 @@ v1.2 源码已入库（`app/`、`src/`、`libs/`、`tools/`）；v1.0、v1.1 仅
 │   ├── ConverterActivity.java        主界面：选文件 / 填名称 / 生成 / 安装（中英双语）
 │   ├── ApkFileProvider.java          把 APK 交给系统安装器
 │   ├── core/MiniApkBuilder.java      AXML 编码 + ZIP 组装 + apksig 签名
-│   ├── core/OnDeviceKeys.java        按包名生成并缓存运行时签名身份
 │   └── shell/ShellActivity.java      生成应用的 WebView 外壳
 ├── libs/apksigner.jar                apksig 签名库（Apache License 2.0）
 ├── tools/build.sh                    无 Gradle 构建脚本（构建入口）
@@ -51,7 +50,7 @@ v1.2 源码已入库（`app/`、`src/`、`libs/`、`tools/`）；v1.0、v1.1 仅
 └── .gitignore
 ```
 
-构建入口为 `tools/build.sh`，详见「构建」。本仓库 `main` 已将 v1.2 源码的生成应用签名方案迁移为与 v1.3.1 相同的运行时按包名生成方案；tag `v1.2` 与 Release 中的 v1.2 源码包仍保留原始的固定密钥实现（见「签名与密钥」）。
+构建入口为 `tools/build.sh`，详见「构建」；v1.2 生成应用所需的固定签名材料 `app/assets/key.pk8` 与 `cert.der` 不入库（见「签名与密钥」）。
 
 ## 核心原理
 
@@ -94,10 +93,9 @@ style/Theme.NoTitleBar=0x01030006
 仓库不包含私钥或 keystore；`keys/`、`*.p12`、`*.pk8`、`*.der` 等已被 `.gitignore` 排除。
 
 - 本工具自身签名：`tools/build.sh` 使用 `keys/app.p12`（PKCS12，别名 appkey）给本应用 APK 签名；脚本内置演示用默认口令（仅适合本地演示），正式发布前应改用自有密钥并调整脚本。该密钥不会打进 APK。
-- 生成应用的签名（当前 `main`，与 v1.3.1 相同）：运行时由 `OnDeviceKeys` 按包名在本机生成 RSA 2048 密钥与自签名证书（`CN=HTML2APK OnDevice`，SHA256withRSA，有效期至 2049-12-31），私钥与证书保存在应用私有目录 `files/signing/<包名>.pk8` 和 `.crt`。工程和 APK 中都不再包含生成应用所用的固定私钥。
-- 升级一致性：同一设备上同一包名复用同一套密钥，可覆盖升级；清除应用数据、卸载或更换设备会生成新密钥，旧版本只能卸载后重装。
-- 风险：签名身份只保存在本机，没有密钥托管或备份；设备数据丢失会导致升级链断裂。该方案适合个人或内部使用，上架应用商店应改用固定发布密钥并妥善保管。
-- 历史版本：tag `v1.2` 与 Release 中的 v1.2 源码包仍为固定密钥方案（读取 `app/assets/key.pk8` 和 `cert.der`），请勿用于正式发布；tag 本身未改动。
+- 生成应用的签名（v1.2 固定密钥方案）：`ConverterActivity` 从 `app/assets/key.pk8` 与 `cert.der` 读取固定的 RSA 私钥和自签名证书（`CN=HTML2APK OnDevice`），所有生成 APK 使用同一签名。仓库与源码包不包含这两份文件，构建前需自行生成并放入 `app/assets/`（已被 `.gitignore` 排除），否则生成功能会因读取不到资产而失败。
+- 升级一致性：同一包名只要沿用同一套内嵌密钥即可覆盖升级；更换 `key.pk8` / `cert.der` 后，旧应用无法覆盖升级，需先卸载。
+- 风险：固定私钥随 APK 分发给所有使用者，任何拿到 APK 的人都能提取并用于签名伪造或覆盖升级；不同用户生成的应用签名相同。该方案仅适合演示，正式发布必须替换为自己的密钥并妥善保管。
 
 ## 构建
 
@@ -111,10 +109,11 @@ bash tools/build.sh
 # 产物：build/HTML2APK.apk
 ```
 
-构建前需在本地准备（已被 `.gitignore` 排除）：
-- `keys/app.p12`：本应用自身的 PKCS12 签名密钥（别名 appkey）。
+构建前需在本地准备（均已被 `.gitignore` 排除）：
+- `keys/app.p12`：本应用自身的 PKCS12 签名密钥；
+- `app/assets/key.pk8` + `app/assets/cert.der`：给生成应用使用的固定 RSA 私钥（PKCS8 DER）与自签名证书（DER）。
 
-可用 keytool 自行生成；`tools/build.sh` 内置演示用默认口令，使用自建密钥时需同步调整脚本中的签名参数。仓库不包含该文件。生成应用不再需要 `key.pk8` / `cert.der`。
+可用 keytool / openssl 自行生成；`tools/build.sh` 内置演示用默认口令，使用自建密钥时需同步调整脚本中的签名参数。仓库不包含这些文件。
 
 ### 方式二：Android Studio
 本工程是"平铺式"结构（`src/` + `app/`），没有 Gradle 配置。
@@ -141,9 +140,9 @@ dependencies { implementation files('libs/apksigner.jar') }
 
 （两处都改，否则安装时会出现 provider 冲突）。
 
-### 更换生成应用的签名密钥
-当前 `main` 不再内置固定密钥，签名身份按包名保存在应用私有目录 `files/signing/`。
-清除本应用数据或卸载重装后，会为所有包名重新生成签名身份；旧版 APK 需要先卸载再安装。
+### 替换生成应用的内嵌签名密钥
+替换 `app/assets/key.pk8` 与 `app/assets/cert.der`（本地生成，勿提交）。
+更换密钥后，新生成的 APK 与旧版签名不同，旧版需要先卸载再安装。
 
 ### 改生成应用的默认值
 `MiniApkBuilder.buildManifest()` 的调用处（`convert()` 里）可改：
@@ -158,7 +157,7 @@ dependencies { implementation files('libs/apksigner.jar') }
 ## 已知限制
 
 1. **生成的应用无自定义图标**（原因见上）。
-2. **签名身份只保存在本机**：同一设备、同一包名才能覆盖升级；清除应用数据、卸载或更换设备会生成新密钥，旧版 APK 需要先卸载。该方案适合个人或内部使用，正式上架应改用固定发布密钥并妥善保管。
+2. **固定密钥仅适合演示**：所有生成的应用共用 `app/assets/key.pk8` 中的同一签名身份；更换密钥后旧版无法覆盖升级，正式发布应使用自建密钥并妥善保管。
 3. **网页通过 `file://` 加载**：请求远程接口会遇到跨域限制，纯本地页面不受影响。
 4. **本应用自身的包名含大写 `A`**：Android 允许，但应用商店普遍要求全小写。
 
@@ -168,7 +167,7 @@ dependencies { implementation files('libs/apksigner.jar') }
 |---|---|
 | v1.0 | 第一版；`versionName` 1.0 / `versionCode` 1；包名 `com.doubao.html2apk`；使用固定密钥方案 |
 | v1.1 | 英文版中间构建；`versionName` 1.1 / `versionCode` 2；包名 `com.doubao.html2apk`；仍使用固定密钥方案 |
-| v1.2 | 源码阶段；`versionName` 1.2 / `versionCode` 3；原始固定密钥方案（tag `v1.2` 与 Release 源码包），`main` 已迁移为运行时按包名生成；无独立 APK 资产 |
+| v1.2 | 源码阶段；`versionName` 1.2 / `versionCode` 3；固定密钥方案，对应 `HTML2APK-Android-v1.2-source.zip`，无独立 APK 资产 |
 | v1.3 | 第二版；`versionName` 1.3 / `versionCode` 4；包名 `com.htmitoapk.A`，改为运行时按包名生成签名密钥 |
 | v1.3.1 | 与 v1.3 为同一 APK 构建（SHA256 相同），仅做规范命名、源码打包与文档整理；源码包内应用清单仍为 `versionName` 1.3 / `versionCode` 4 |
 
