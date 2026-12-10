@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> For the latest version, download from https://github.com/gfgjdkf/HTML-TO-APK/releases/tag/v1.3.2
+
 # HTML2APK · On-device HTML → APK Converter (v1.2 source)
 
 [简体中文](README.md) | English

@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> 最新版请访问 https://github.com/gfgjdkf/HTML-TO-APK/releases/tag/v1.3.2 进行下载
+
 # HTML2APK · 手机端 HTML → APK 转换器
 
 [English](README.en.md) | 简体中文
